@@ -1,6 +1,6 @@
 {
   "queue": "2.2",
-  "source_update": "29.11.2026 23:08",
+  "source_update": "30.11.2026 05:56",
   "days": {
     "2026-11-30": [
       "yes",
@@ -279,13 +279,13 @@
           "yes",
           "yes",
           "yes",
-          "no",
-          "no",
-          "no",
-          "no",
           "yes",
-          "yes",
-          "yes",
+          "no",
+          "no",
+          "no",
+          "no",
+          "no",
+          "no",
           "yes",
           "yes",
           "yes",
@@ -313,9 +313,9 @@
           "yes",
           "no",
           "no",
-          "no",
-          "no",
-          "no",
+          "yes",
+          "yes",
+          "yes",
           "first",
           "yes",
           "yes",
@@ -339,7 +339,7 @@
           "yes",
           "yes",
           "yes",
-          "no",
+          "yes",
           "no",
           "no",
           "no",
@@ -391,5 +391,5 @@
       }
     }
   },
-  "updated": "2026-11-29T22:01:14.623Z"
+  "updated": "2026-11-30T04:01:13.305Z"
 }
