@@ -1,6 +1,6 @@
 {
   "queue": "2.2",
-  "source_update": "04.12.2026 16:51",
+  "source_update": "04.12.2026 18:09",
   "days": {
     "2026-12-04": [
       "yes",
@@ -21,11 +21,11 @@
       "yes",
       "yes",
       "yes",
-      "second",
-      "no",
-      "no",
-      "no",
-      "first",
+      "yes",
+      "yes",
+      "yes",
+      "yes",
+      "yes",
       "yes"
     ]
   },
@@ -53,9 +53,9 @@
           "yes",
           "yes",
           "yes",
-          "no",
-          "no",
-          "first",
+          "yes",
+          "yes",
+          "yes",
           "yes"
         ]
       }
@@ -83,9 +83,9 @@
           "yes",
           "yes",
           "yes",
-          "no",
-          "no",
-          "first",
+          "yes",
+          "yes",
+          "yes",
           "yes"
         ]
       }
@@ -111,11 +111,11 @@
           "yes",
           "yes",
           "yes",
-          "second",
-          "no",
-          "no",
-          "no",
-          "first",
+          "yes",
+          "yes",
+          "yes",
+          "yes",
+          "yes",
           "yes"
         ]
       }
@@ -141,11 +141,11 @@
           "yes",
           "yes",
           "yes",
-          "second",
-          "no",
-          "no",
-          "no",
-          "first",
+          "yes",
+          "yes",
+          "yes",
+          "yes",
+          "yes",
           "yes"
         ]
       }
@@ -175,7 +175,7 @@
           "yes",
           "yes",
           "yes",
-          "no",
+          "second",
           "no"
         ]
       }
@@ -205,8 +205,8 @@
           "yes",
           "yes",
           "yes",
-          "yes",
-          "yes"
+          "second",
+          "no"
         ]
       }
     },
@@ -235,7 +235,7 @@
           "yes",
           "yes",
           "yes",
-          "no",
+          "second",
           "no"
         ]
       }
@@ -265,8 +265,8 @@
           "yes",
           "yes",
           "yes",
-          "no",
-          "no"
+          "yes",
+          "yes"
         ]
       }
     },
@@ -323,9 +323,9 @@
           "yes",
           "yes",
           "yes",
-          "no",
-          "no",
-          "first",
+          "yes",
+          "yes",
+          "yes",
           "yes"
         ]
       }
@@ -351,7 +351,7 @@
           "yes",
           "yes",
           "no",
-          "no",
+          "first",
           "yes",
           "yes",
           "yes",
@@ -381,7 +381,7 @@
           "yes",
           "yes",
           "no",
-          "no",
+          "first",
           "yes",
           "yes",
           "yes",
@@ -391,5 +391,5 @@
       }
     }
   },
-  "updated": "2026-12-04T15:01:24.313Z"
+  "updated": "2026-12-04T16:20:53.684Z"
 }
