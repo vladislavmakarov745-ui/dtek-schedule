@@ -1,6 +1,6 @@
 {
   "queue": "2.2",
-  "source_update": "12.12.2026 22:08",
+  "source_update": "12.12.2026 23:24",
   "days": {
     "2026-12-12": [
       "yes",
@@ -31,10 +31,10 @@
     "2026-12-13": [
       "yes",
       "yes",
-      "yes",
-      "yes",
-      "yes",
-      "yes",
+      "no",
+      "no",
+      "no",
+      "no",
       "yes",
       "yes",
       "yes",
@@ -87,10 +87,10 @@
         "2026-12-13": [
           "yes",
           "yes",
-          "yes",
-          "yes",
-          "yes",
-          "yes",
+          "no",
+          "no",
+          "no",
+          "no",
           "yes",
           "yes",
           "yes",
@@ -143,10 +143,10 @@
         "2026-12-13": [
           "yes",
           "yes",
-          "yes",
-          "yes",
-          "yes",
-          "yes",
+          "no",
+          "no",
+          "no",
+          "no",
           "yes",
           "yes",
           "yes",
@@ -199,10 +199,10 @@
         "2026-12-13": [
           "yes",
           "yes",
-          "yes",
-          "yes",
-          "yes",
-          "yes",
+          "no",
+          "no",
+          "no",
+          "no",
           "yes",
           "yes",
           "yes",
@@ -255,10 +255,10 @@
         "2026-12-13": [
           "yes",
           "yes",
-          "yes",
-          "yes",
-          "yes",
-          "yes",
+          "no",
+          "no",
+          "no",
+          "no",
           "yes",
           "yes",
           "yes",
@@ -329,7 +329,7 @@
           "no",
           "no",
           "no",
-          "yes",
+          "first",
           "yes",
           "yes",
           "yes"
@@ -421,12 +421,12 @@
           "no"
         ],
         "2026-12-13": [
+          "no",
+          "no",
+          "first",
           "yes",
           "yes",
-          "yes",
-          "yes",
-          "yes",
-          "yes",
+          "second",
           "no",
           "no",
           "no",
@@ -482,7 +482,7 @@
           "yes",
           "yes",
           "yes",
-          "yes",
+          "second",
           "no",
           "no",
           "no",
@@ -497,7 +497,7 @@
           "no",
           "no",
           "no",
-          "first",
+          "yes",
           "yes",
           "yes",
           "yes"
@@ -533,12 +533,12 @@
           "no"
         ],
         "2026-12-13": [
-          "yes",
-          "yes",
-          "yes",
-          "yes",
-          "yes",
-          "yes",
+          "no",
+          "no",
+          "no",
+          "no",
+          "no",
+          "no",
           "yes",
           "yes",
           "yes",
@@ -589,9 +589,9 @@
           "no"
         ],
         "2026-12-13": [
-          "yes",
-          "yes",
-          "yes",
+          "no",
+          "no",
+          "first",
           "yes",
           "yes",
           "yes",
@@ -645,9 +645,9 @@
           "no"
         ],
         "2026-12-13": [
-          "yes",
-          "yes",
-          "yes",
+          "no",
+          "no",
+          "first",
           "yes",
           "yes",
           "yes",
@@ -701,9 +701,9 @@
           "no"
         ],
         "2026-12-13": [
-          "yes",
-          "yes",
-          "yes",
+          "no",
+          "no",
+          "first",
           "yes",
           "yes",
           "yes",
@@ -729,5 +729,5 @@
       }
     }
   },
-  "updated": "2026-12-12T20:20:47.381Z"
+  "updated": "2026-12-12T21:31:03.985Z"
 }
