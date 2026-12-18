@@ -1,6 +1,6 @@
 {
   "queue": "2.2",
-  "source_update": "18.12.2026 20:56",
+  "source_update": "18.12.2026 21:02",
   "days": {
     "2026-12-18": [
       "no",
@@ -556,7 +556,7 @@
           "yes",
           "yes",
           "second",
-          "first"
+          "no"
         ]
       }
     },
@@ -612,7 +612,7 @@
           "yes",
           "yes",
           "second",
-          "first"
+          "no"
         ]
       }
     },
@@ -668,7 +668,7 @@
           "yes",
           "yes",
           "second",
-          "first"
+          "no"
         ]
       }
     },
@@ -724,10 +724,10 @@
           "yes",
           "yes",
           "second",
-          "first"
+          "no"
         ]
       }
     }
   },
-  "updated": "2026-12-18T19:00:58.360Z"
+  "updated": "2026-12-18T19:10:44.377Z"
 }
