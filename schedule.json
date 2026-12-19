@@ -1,6 +1,6 @@
 {
   "queue": "2.2",
-  "source_update": "19.12.2026 14:37",
+  "source_update": "19.12.2026 19:07",
   "days": {
     "2026-12-19": [
       "yes",
@@ -83,9 +83,9 @@
           "yes",
           "yes",
           "yes",
-          "no",
-          "no",
-          "first",
+          "yes",
+          "yes",
+          "yes",
           "yes"
         ]
       }
@@ -113,9 +113,9 @@
           "yes",
           "yes",
           "yes",
-          "no",
-          "no",
-          "first",
+          "yes",
+          "yes",
+          "yes",
           "yes"
         ]
       }
@@ -173,9 +173,9 @@
           "yes",
           "yes",
           "yes",
-          "no",
-          "no",
-          "no",
+          "yes",
+          "yes",
+          "yes",
           "yes"
         ]
       }
@@ -203,9 +203,9 @@
           "yes",
           "yes",
           "yes",
-          "no",
-          "no",
-          "no",
+          "yes",
+          "yes",
+          "yes",
           "yes"
         ]
       }
@@ -233,9 +233,9 @@
           "yes",
           "yes",
           "yes",
-          "no",
-          "no",
-          "no",
+          "yes",
+          "yes",
+          "yes",
           "yes"
         ]
       }
@@ -263,9 +263,9 @@
           "yes",
           "yes",
           "yes",
-          "no",
-          "no",
-          "no",
+          "yes",
+          "yes",
+          "yes",
           "yes"
         ]
       }
@@ -295,8 +295,8 @@
           "yes",
           "yes",
           "yes",
-          "second",
-          "no"
+          "yes",
+          "yes"
         ]
       }
     },
@@ -325,8 +325,8 @@
           "yes",
           "yes",
           "yes",
-          "second",
-          "no"
+          "yes",
+          "yes"
         ]
       }
     },
@@ -355,8 +355,8 @@
           "yes",
           "yes",
           "yes",
-          "second",
-          "no"
+          "yes",
+          "yes"
         ]
       }
     },
@@ -385,11 +385,11 @@
           "yes",
           "yes",
           "yes",
-          "second",
-          "no"
+          "yes",
+          "yes"
         ]
       }
     }
   },
-  "updated": "2026-12-19T12:40:50.515Z"
+  "updated": "2026-12-19T17:10:40.179Z"
 }
