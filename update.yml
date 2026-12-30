@@ -16,7 +16,7 @@ concurrency:
 jobs:
   scrape:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
 
@@ -24,31 +24,10 @@ jobs:
         with:
           node-version: 22
 
-      - name: Install dependencies
-        run: |
-          if [ -f package-lock.json ]; then
-            npm ci --no-audit --no-fund
-          else
-            npm install --no-audit --no-fund
-          fi
-
-      - - name: Install Chromium
-  run: npx playwright install chromium
-
-      - name: Scrape DTEK
+      - name: Update schedule
         run: node scraper.mjs
         env:
           QUEUE: '2.2'
-
-      - name: Upload debug files on failure
-        if: failure()
-        uses: actions/upload-artifact@v4
-        with:
-          name: debug
-          path: |
-            debug.html
-            debug.png
-          if-no-files-found: ignore
 
       - name: Commit changes
         run: |
