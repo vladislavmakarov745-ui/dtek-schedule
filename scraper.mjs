@@ -1,40 +1,49 @@
-// Забирает график отключений ДТЭК (Одесса) для одной очереди и сохраняет в schedule.json
-import { chromium } from 'playwright';
+// Забирает график отключений ДТЭК (Одесса) из открытого JSON-зеркала и сохраняет в schedule.json
 import fs from 'node:fs';
 
-const URL = 'https://www.dtek-oem.com.ua/ua/shutdowns';
+const SOURCES = (
+  process.env.SOURCE_URLS
+    ? process.env.SOURCE_URLS.split(',').map((s) => s.trim()).filter(Boolean)
+    : [
+        'https://raw.githubusercontent.com/uapowerguardkit/outage-data-ua/main/data/odesa.json',
+        'https://raw.githubusercontent.com/AlexSoft132/outage-data/main/data/odesa.json',
+      ]
+);
 const QUEUE = process.env.QUEUE || '2.2';
 const OUT = 'schedule.json';
 
 const kyivDate = (ts) =>
   new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Kyiv' }).format(new Date(ts * 1000));
 
-const browser = await chromium.launch();
-const context = await browser.newContext({
-  locale: 'uk-UA',
-  timezoneId: 'Europe/Kyiv',
-  userAgent:
-    'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36',
-});
-const page = await context.newPage();
-
-try {
-  await page.goto(URL, { waitUntil: 'domcontentloaded', timeout: 45000 });
-  // Страница содержит глобальный объект DisconSchedule с графиками всех очередей
-  await page.waitForFunction(
-    () => typeof DisconSchedule !== 'undefined' && DisconSchedule.fact,
-    null,
-    { timeout: 30000 }
+const kyivDateTime = (iso) => {
+  if (!iso) return null;
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return null;
+  const parts = Object.fromEntries(
+    new Intl.DateTimeFormat('en-GB', {
+      timeZone: 'Europe/Kyiv',
+      day: '2-digit',
+      month: '2-digit',
+      year: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: false,
+    })
+      .formatToParts(d)
+      .map((p) => [p.type, p.value])
   );
-  const ds = await page.evaluate(() => JSON.parse(JSON.stringify(DisconSchedule)));
+  return `${parts.day}.${parts.month}.${parts.year} ${parts.hour}:${parts.minute}`;
+};
 
-  // Все очереди: queues["2.2"].days["2026-11-10"] = [24 значения]
+function parseFeed(ds) {
   const collected = {};
-  for (const [ts, groups] of Object.entries(ds.fact?.data ?? {})) {
-    const date = kyivDate(Number(ts));
+  for (const [ts, groups] of Object.entries(ds?.fact?.data ?? {})) {
+    const tsNum = Number(ts);
+    if (!Number.isFinite(tsNum) || !groups || typeof groups !== 'object') continue;
+    const date = kyivDate(tsNum);
     for (const [groupKey, hours] of Object.entries(groups)) {
       const m = groupKey.match(/(\d+(?:\.\d+)?)$/);
-      if (!m) continue;
+      if (!m || !hours || typeof hours !== 'object' || Object.keys(hours).length === 0) continue;
       const q = m[1];
       collected[q] ??= { days: {} };
       collected[q].days[date] = Array.from({ length: 24 }, (_, i) => hours[String(i + 1)] ?? 'yes');
@@ -43,33 +52,75 @@ try {
   const queues = Object.fromEntries(
     Object.entries(collected).sort(([a], [b]) => a.localeCompare(b, 'en', { numeric: true }))
   );
-  if (!queues[QUEUE]) throw new Error(`Очередь ${QUEUE} не найдена в fact.data`);
+  if (!queues[QUEUE] || Object.keys(queues[QUEUE].days).length === 0) {
+    throw new Error(`Очередь ${QUEUE} не найдена в fact.data`);
+  }
 
-  // days/queue на верхнем уровне оставлены для совместимости со старой версией приложения
-  const result = {
-    queue: QUEUE,
-    source_update: ds.fact?.update ?? null,
-    days: queues[QUEUE].days,
-    queues,
+  const rawUpdate = typeof ds?.fact?.update === 'string' ? ds.fact.update.trim() : '';
+  const sourceUpdate = rawUpdate || kyivDateTime(ds?.lastUpdated) || null;
+  const lastUpdatedMs = ds?.lastUpdated ? Date.parse(ds.lastUpdated) : 0;
+
+  return {
+    sourceOk: ds?.lastUpdateStatus?.ok !== false,
+    lastUpdatedMs: Number.isFinite(lastUpdatedMs) ? lastUpdatedMs : 0,
+    result: {
+      queue: QUEUE,
+      source_update: sourceUpdate,
+      days: queues[QUEUE].days,
+      queues,
+    },
   };
+}
+
+async function fetchSource(url) {
+  const sep = url.includes('?') ? '&' : '?';
+  const res = await fetch(`${url}${sep}t=${Date.now()}`, {
+    headers: { Accept: 'application/json', 'User-Agent': 'dtek-odesa-schedule-bot/2.0' },
+    signal: AbortSignal.timeout(20000),
+  });
+  if (!res.ok) throw new Error(`HTTP ${res.status} (${url})`);
+  const data = await res.json();
+  return { url, ...parseFeed(data) };
+}
+
+try {
+  const todayKyiv = kyivDate(Date.now() / 1000);
+  const candidates = [];
+  const errors = [];
+
+  for (const url of SOURCES) {
+    try {
+      const item = await fetchSource(url);
+      candidates.push(item);
+      const hasToday = Boolean(item.result.days[todayKyiv]);
+      if (item.sourceOk && hasToday) break;
+    } catch (err) {
+      errors.push(`${url}: ${err.message}`);
+    }
+  }
+
+  if (candidates.length === 0) {
+    throw new Error(`Не удалось получить данные ни из одного источника:\n${errors.join('\n')}`);
+  }
+
+  candidates.sort((a, b) => b.lastUpdatedMs - a.lastUpdatedMs);
+  const best = candidates[0];
+  const { result } = best;
 
   let prev = null;
   try { prev = JSON.parse(fs.readFileSync(OUT, 'utf8')); } catch {}
   const same =
     prev &&
-    JSON.stringify(prev.queues) === JSON.stringify(queues) &&
+    JSON.stringify(prev.queues) === JSON.stringify(result.queues) &&
     prev.source_update === result.source_update;
+
   if (!same) {
     fs.writeFileSync(OUT, JSON.stringify({ ...result, updated: new Date().toISOString() }, null, 2));
-    console.log('schedule.json обновлён');
+    console.log(`schedule.json обновлён (источник: ${best.url}, source_update: ${result.source_update})`);
   } else {
-    console.log('Без изменений');
+    console.log(`Без изменений (источник: ${best.url})`);
   }
 } catch (e) {
   console.error('Ошибка:', e.message);
-  try { fs.writeFileSync('debug.html', await page.content()); } catch (debugError) { console.error('Не удалось сохранить HTML:', debugError.message); }
-  try { await page.screenshot({ path: 'debug.png', timeout: 10000 }); } catch (debugError) { console.error('Не удалось сохранить скриншот:', debugError.message); }
   process.exitCode = 1;
-} finally {
-  await browser.close();
 }
