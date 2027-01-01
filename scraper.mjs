@@ -59,6 +59,13 @@ function parseFeed(ds) {
   const rawUpdate = typeof ds?.fact?.update === 'string' ? ds.fact.update.trim() : '';
   const sourceUpdate = rawUpdate || kyivDateTime(ds?.lastUpdated) || null;
   const lastUpdatedMs = ds?.lastUpdated ? Date.parse(ds.lastUpdated) : 0;
+  const attention =
+    typeof ds?.attention?.text === 'string' && ds.attention.text.trim()
+      ? ds.attention.text.trim()
+      : null;
+  const emergency = Boolean(
+    ds?.meta?.emergency || (attention && /екстре|аварійн/i.test(attention))
+  );
 
   return {
     sourceOk: ds?.lastUpdateStatus?.ok !== false,
@@ -66,6 +73,8 @@ function parseFeed(ds) {
     result: {
       queue: QUEUE,
       source_update: sourceUpdate,
+      emergency,
+      attention,
       days: queues[QUEUE].days,
       queues,
     },
@@ -112,7 +121,9 @@ try {
   const same =
     prev &&
     JSON.stringify(prev.queues) === JSON.stringify(result.queues) &&
-    prev.source_update === result.source_update;
+    prev.source_update === result.source_update &&
+    Boolean(prev.emergency) === result.emergency &&
+    (prev.attention ?? null) === result.attention;
 
   if (!same) {
     fs.writeFileSync(OUT, JSON.stringify({ ...result, updated: new Date().toISOString() }, null, 2));
